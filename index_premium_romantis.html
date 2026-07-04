@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Untuk Princess ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;background:linear-gradient(135deg,#ffd1dc,#fff,#ffe8f0);overflow:hidden}
+.bg{position:fixed;inset:0}
+.heart{position:absolute;animation:fall linear forwards}
+@keyframes fall{from{transform:translateY(-10vh) rotate(0);opacity:0}20%{opacity:1}to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.center{display:flex;justify-content:center;align-items:center;height:100vh}
+.env{width:360px;height:230px;background:#ff7aa2;border-radius:12px;position:relative;box-shadow:0 15px 35px rgba(0,0,0,.2);cursor:pointer;transition:.8s}
+.env:before{content:"";position:absolute;left:0;top:0;border-left:180px solid transparent;border-right:180px solid transparent;border-top:120px solid #ff5b8d;transform-origin:top;transition:.8s}
+.open{height:720px}.open:before{transform:rotateX(180deg)}
+.cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 30px Dancing Script,cursive}
+.card{display:none;position:absolute;left:5%;top:5%;width:90%;height:90%;background:#fff;border-radius:18px;padding:22px;overflow:auto;transform:translateY(180px);transition:1s}
+.open .card{transform:none}
+h1{text-align:center;font:700 44px Dancing Script,cursive;color:#ff4f87}
+#typing{white-space:pre-line;line-height:1.8;color:#555}
+.buttons{margin-top:20px;text-align:center}
+button{padding:12px 24px;border:none;border-radius:30px;font-size:16px;cursor:pointer}
+#yes{background:#ff4f87;color:#fff}
+#no{background:#ddd;position:fixed;left:65%;top:70%;transition:.25s;z-index:999}
+#akhir{display:none;text-align:center;color:#ff4f87;font-size:22px;font-weight:bold;animation:pop .6s}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.conf{position:fixed;width:10px;height:10px;animation:conf 3s linear forwards}
+@keyframes conf{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="center"><div class="env" id="env">
+<div class="cover" id="cover">💌<br>Klik untuk membuka surat</div>
+<div class="card" id="card">
+<h1>Untuk Princess ❤️</h1>
+<p id="typing"></p>
+<div class="buttons" id="buttons"><button id="yes">❤️ Aku Maafin Kamu</button></div>
+<div id="akhir">🥹❤️<br><br>Terima kasih sudah memaafkan aku.<br>Aku janji akan lebih perhatian, lebih sering memberi kabar, dan terus berusaha menjadi yang terbaik untukmu.<br><br>Aku sayang kamu ❤️</div>
+</div></div></div>
+<button id="no">😤 Masih Ngambek</button>
+<audio id="music" loop><source src="musik.mp3" type="audio/mpeg"></audio>
+<script>
+const text=`Hai Princess ❤️
+
+Maaf ya...
+Aku sadar aku salah karena lupa memberi kabar.
+
+Terima kasih sudah selalu sabar menghadapi aku.
+
+Aku tidak ingin kehilangan orang sebaik kamu.
+
+Kalau boleh minta satu kesempatan lagi,
+izinkan aku memperbaiki semuanya.
+
+Aku sayang banget sama kamu. ❤️`;
+const env=document.getElementById('env'),card=document.getElementById('card'),typing=document.getElementById('typing');
+env.onclick=()=>{env.classList.add('open');card.style.display='block';cover.style.display='none';music.play().catch(()=>{});let i=0;let t=setInterval(()=>{typing.textContent+=text[i++]||'';if(i>=text.length)clearInterval(t)},30);env.onclick=null;}
+setInterval(()=>{let h=document.createElement('div');h.className='heart';h.textContent='❤️';h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*18)+'px';h.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)},250);
+const no=document.getElementById('no');
+document.addEventListener('mousemove',e=>{if(buttons.style.display==='none')return;let r=no.getBoundingClientRect();let d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<130){no.style.left=Math.random()*(innerWidth-r.width)+'px';no.style.top=Math.random()*(innerHeight-r.height)+'px';}});
+yes.onclick=()=>{buttons.style.display='none';no.style.display='none';akhir.style.display='block';for(let i=0;i<250;i++){let c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.top='-20px';c.style.background=['#ff4f87','#ffd700','#87cefa','#98fb98','#ff69b4'][Math.floor(Math.random()*5)];document.body.appendChild(c);setTimeout(()=>c.remove(),3000);}}
+</script></body></html>
